@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyBank — Modern Banking Dashboard</title>
+  <meta name="description" content="MyBank: A secure, modern banking dashboard to manage your account, deposits, withdrawals, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════ NAVBAR ══════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">🏦</span>
+      <span class="logo-text">MyBank</span>
+    </div>
+
+    <div class="nav-right">
+      <span class="nav-tagline">Secure · Smart · Simple</span>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══════════════ LAYOUT ══════════════ -->
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">Navigation</div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-section="create" id="nav-create">
+          <span class="nav-icon">✦</span>
+          <span>Create Account</span>
+        </button>
+        <button class="nav-item" data-section="deposit" id="nav-deposit">
+          <span class="nav-icon">↑</span>
+          <span>Deposit</span>
+        </button>
+        <button class="nav-item" data-section="withdraw" id="nav-withdraw">
+          <span class="nav-icon">↓</span>
+          <span>Withdraw</span>
+        </button>
+        <button class="nav-item" data-section="details" id="nav-details">
+          <span class="nav-icon">◎</span>
+          <span>Account Details</span>
+        </button>
+        <button class="nav-item" data-section="update" id="nav-update">
+          <span class="nav-icon">✎</span>
+          <span>Update Details</span>
+        </button>
+        <button class="nav-item" data-section="delete" id="nav-delete">
+          <span class="nav-icon">⊗</span>
+          <span>Delete Account</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>MyBank v1.0</p>
+        <p>© 2026 All rights reserved</p>
+      </div>
+    </aside>
+
+    <!-- OVERLAY (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- TOAST NOTIFICATION -->
+      <div class="toast" id="toast">
+        <span class="toast-icon" id="toastIcon">✓</span>
+        <span class="toast-msg" id="toastMsg"></span>
+        <button class="toast-close" id="toastClose">✕</button>
+      </div>
+
+      <!-- ── CREATE ACCOUNT ── -->
+      <section class="section active" id="section-create">
+        <div class="section-header">
+          <div class="section-badge">New</div>
+          <h1 class="section-title">Create Account</h1>
+          <p class="section-sub">Open your MyBank account in seconds — completely free.</p>
+        </div>
+        <div class="card">
+          <form id="createForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="c-name">Full Name</label>
+                <input type="text" id="c-name" placeholder="e.g. Amit Borkar" autocomplete="name" />
+                <span class="field-error" id="err-c-name"></span>
+              </div>
+              <div class="form-group">
+                <label for="c-age">Age</label>
+                <input type="number" id="c-age" placeholder="Must be 18+" min="0" max="120" />
+                <span class="field-error" id="err-c-age"></span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="c-email">Email Address</label>
+                <input type="email" id="c-email" placeholder="you@example.com" autocomplete="email" />
+                <span class="field-error" id="err-c-email"></span>
+              </div>
+              <div class="form-group">
+                <label for="c-pin">4-Digit PIN</label>
+                <input type="password" id="c-pin" placeholder="••••" maxlength="4" inputmode="numeric" />
+                <span class="field-error" id="err-c-pin"></span>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" id="createBtn">
+              <span class="btn-text">Open Account</span>
+              <span class="btn-loader hidden" id="createLoader"></span>
+            </button>
+          </form>
+
+          <!-- Success banner (shown after creation) -->
+          <div class="success-banner hidden" id="createSuccess">
+            <div class="success-icon">🎉</div>
+            <h3>Welcome to MyBank!</h3>
+            <p>Your account number is:</p>
+            <div class="account-chip" id="accountChip">—</div>
+            <p class="tiny">Please save this number — you'll need it for all transactions.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── DEPOSIT ── -->
+      <section class="section" id="section-deposit">
+        <div class="section-header">
+          <div class="section-badge green">Deposit</div>
+          <h1 class="section-title">Deposit Money</h1>
+          <p class="section-sub">Add funds to your account securely.</p>
+        </div>
+        <div class="card">
+          <form id="depositForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="d-acc">Account Number</label>
+                <input type="text" id="d-acc" placeholder="Your account number" />
+                <span class="field-error" id="err-d-acc"></span>
+              </div>
+              <div class="form-group">
+                <label for="d-pin">PIN</label>
+                <input type="password" id="d-pin" placeholder="••••" maxlength="4" inputmode="numeric" />
+                <span class="field-error" id="err-d-pin"></span>
+              </div>
+            </div>
+            <div class="form-group amount-group">
+              <label for="d-amount">Amount (₹)</label>
+              <div class="amount-input-wrap">
+                <span class="currency-symbol">₹</span>
+                <input type="number" id="d-amount" placeholder="0" min="1" max="100000" />
+              </div>
+              <span class="field-error" id="err-d-amount"></span>
+              <div class="quick-amounts">
+                <button type="button" class="quick-btn" data-val="500">+₹500</button>
+                <button type="button" class="quick-btn" data-val="1000">+₹1K</button>
+                <button type="button" class="quick-btn" data-val="5000">+₹5K</button>
+                <button type="button" class="quick-btn" data-val="10000">+₹10K</button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-green">
+              <span class="btn-text">Deposit Funds</span>
+              <span class="btn-loader hidden" id="depositLoader"></span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ── WITHDRAW ── -->
+      <section class="section" id="section-withdraw">
+        <div class="section-header">
+          <div class="section-badge orange">Withdraw</div>
+          <h1 class="section-title">Withdraw Money</h1>
+          <p class="section-sub">Transfer funds out of your account.</p>
+        </div>
+        <div class="card">
+          <form id="withdrawForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="w-acc">Account Number</label>
+                <input type="text" id="w-acc" placeholder="Your account number" />
+                <span class="field-error" id="err-w-acc"></span>
+              </div>
+              <div class="form-group">
+                <label for="w-pin">PIN</label>
+                <input type="password" id="w-pin" placeholder="••••" maxlength="4" inputmode="numeric" />
+                <span class="field-error" id="err-w-pin"></span>
+              </div>
+            </div>
+            <div class="form-group amount-group">
+              <label for="w-amount">Amount (₹)</label>
+              <div class="amount-input-wrap">
+                <span class="currency-symbol">₹</span>
+                <input type="number" id="w-amount" placeholder="0" min="1" />
+              </div>
+              <span class="field-error" id="err-w-amount"></span>
+              <div class="quick-amounts">
+                <button type="button" class="quick-btn" data-val="500">₹500</button>
+                <button type="button" class="quick-btn" data-val="1000">₹1K</button>
+                <button type="button" class="quick-btn" data-val="5000">₹5K</button>
+                <button type="button" class="quick-btn" data-val="10000">₹10K</button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-orange">
+              <span class="btn-text">Withdraw Funds</span>
+              <span class="btn-loader hidden" id="withdrawLoader"></span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ── ACCOUNT DETAILS ── -->
+      <section class="section" id="section-details">
+        <div class="section-header">
+          <div class="section-badge purple">Details</div>
+          <h1 class="section-title">Account Details</h1>
+          <p class="section-sub">View your full account information.</p>
+        </div>
+        <div class="card">
+          <form id="detailsForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="det-acc">Account Number</label>
+                <input type="text" id="det-acc" placeholder="Your account number" />
+                <span class="field-error" id="err-det-acc"></span>
+              </div>
+              <div class="form-group">
+                <label for="det-pin">PIN</label>
+                <input type="password" id="det-pin" placeholder="••••" maxlength="4" inputmode="numeric" />
+                <span class="field-error" id="err-det-pin"></span>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <span class="btn-text">View Details</span>
+              <span class="btn-loader hidden" id="detailsLoader"></span>
+            </button>
+          </form>
+
+          <!-- Details Result Card -->
+          <div class="details-result hidden" id="detailsResult">
+            <div class="details-grid">
+              <div class="detail-item">
+                <span class="detail-label">Full Name</span>
+                <span class="detail-value" id="res-name">—</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Age</span>
+                <span class="detail-value" id="res-age">—</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Email</span>
+                <span class="detail-value" id="res-email">—</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Account Number</span>
+                <span class="detail-value mono" id="res-acc">—</span>
+              </div>
+              <div class="detail-item balance-item">
+                <span class="detail-label">Available Balance</span>
+                <span class="detail-value balance-val" id="res-balance">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── UPDATE DETAILS ── -->
+      <section class="section" id="section-update">
+        <div class="section-header">
+          <div class="section-badge teal">Update</div>
+          <h1 class="section-title">Update Details</h1>
+          <p class="section-sub">Modify your name, email, or PIN. Leave fields blank to keep them unchanged.</p>
+        </div>
+        <div class="card">
+          <form id="updateForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="u-acc">Account Number</label>
+                <input type="text" id="u-acc" placeholder="Your account number" />
+                <span class="field-error" id="err-u-acc"></span>
+              </div>
+              <div class="form-group">
+                <label for="u-pin">Current PIN</label>
+                <input type="password" id="u-pin" placeholder="••••" maxlength="4" inputmode="numeric" />
+                <span class="field-error" id="err-u-pin"></span>
+              </div>
+            </div>
+            <div class="divider-label">— Fields to update (optional) —</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="u-name">New Name</label>
+                <input type="text" id="u-name" placeholder="Leave blank to keep current" />
+              </div>
+              <div class="form-group">
+                <label for="u-email">New Email</label>
+                <input type="email" id="u-email" placeholder="Leave blank to keep current" />
+              </div>
+            </div>
+            <div class="form-group" style="max-width:220px;">
+              <label for="u-newpin">New PIN</label>
+              <input type="password" id="u-newpin" placeholder="4 digits — optional" maxlength="4" inputmode="numeric" />
+              <span class="field-error" id="err-u-newpin"></span>
+            </div>
+            <button type="submit" class="btn btn-teal">
+              <span class="btn-text">Save Changes</span>
+              <span class="btn-loader hidden" id="updateLoader"></span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ── DELETE ACCOUNT ── -->
+      <section class="section" id="section-delete">
+        <div class="section-header">
+          <div class="section-badge red">Danger</div>
+          <h1 class="section-title">Delete Account</h1>
+          <p class="section-sub">This action is permanent. All your data will be removed.</p>
+        </div>
+        <div class="card danger-card">
+          <div class="danger-warning">
+            <span class="warn-icon">⚠️</span>
+            <div>
+              <strong>This cannot be undone.</strong>
+              <p>Once deleted, your account, balance, and all data will be permanently erased.</p>
+            </div>
+          </div>
+          <form id="deleteForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="del-acc">Account Number</label>
+                <input type="text" id="del-acc" placeholder="Your account number" />
+                <span class="field-error" id="err-del-acc"></span>
+              </div>
+              <div class="form-group">
+                <label for="del-pin">PIN</label>
+                <input type="password" id="del-pin" placeholder="••••" maxlength="4" inputmode="numeric" />
+                <span class="field-error" id="err-del-pin"></span>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-danger">
+              <span class="btn-text">Delete My Account</span>
+              <span class="btn-loader hidden" id="deleteLoader"></span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
